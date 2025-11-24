@@ -1,0 +1,126 @@
+<!-- src/app/createform/createform.component.html -->
+<div class="container">
+
+  <!-- Success alert (green) -->
+  <div *ngIf="showSuccess" class="alert alert-success mt-3" role="alert">
+    Form submitted successfully!
+  </div>
+
+  <!-- Form -->
+  <form #f="ngForm" (ngSubmit)="onSubmit(f)" class="row g-3 needs-validation" novalidate>
+
+    <div class="col-md-4">
+      <label for="firstName" class="form-label">First name</label>
+      <input id="firstName" name="firstName" type="text" class="form-control"
+             [(ngModel)]="model.firstName" required #firstNameCtrl="ngModel">
+      <div class="valid-feedback"></div>
+      <div class="invalid-feedback" *ngIf="firstNameCtrl.invalid && (firstNameCtrl.touched || submitted)">
+        Please provide a first name.
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <label for="lastName" class="form-label">Last name</label>
+      <input id="lastName" name="lastName" type="text" class="form-control"
+             [(ngModel)]="model.lastName" required #lastNameCtrl="ngModel">
+      <div class="valid-feedback"></div>
+      <div class="invalid-feedback" *ngIf="lastNameCtrl.invalid && (lastNameCtrl.touched || submitted)">
+        Please provide a last name.
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <label for="username" class="form-label">Username</label>
+      <div class="input-group has-validation">
+        <span class="input-group-text" id="inputGroupPrepend"></span>
+        <input id="username" name="username" type="text" class="form-control"
+               aria-describedby="inputGroupPrepend"
+               [(ngModel)]="model.username" required #usernameCtrl="ngModel">
+        <div class="invalid-feedback" *ngIf="usernameCtrl.invalid && (usernameCtrl.touched || submitted)">
+          Please choose a username.
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <label for="city" class="form-label">City</label>
+      <input id="city" name="city" type="text" class="form-control"
+             [(ngModel)]="model.city" required #cityCtrl="ngModel">
+      <div class="invalid-feedback" *ngIf="cityCtrl.invalid && (cityCtrl.touched || submitted)">
+        Please provide a valid city.
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <label for="state" class="form-label">State</label>
+      <select id="state" name="state" class="form-select"
+              [(ngModel)]="model.state" required #stateCtrl="ngModel">
+        <option value="" disabled selected>Choose...</option>
+        <option>AP</option>
+        <option>Telangana</option>
+        <option>Karnataka</option>
+        <option>Kerala</option>
+        <option>Tamil nadu</option>
+        <option>Madhya Pradesh</option>
+        <option>Uttra Pradesh</option>
+        <option>Punjab</option>
+      </select>
+      <div class="invalid-feedback" *ngIf="stateCtrl.invalid && (stateCtrl.touched || submitted)">
+        Please select a valid state.
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <label for="zip" class="form-label">Zip</label>
+      <input id="zip" name="zip" type="text" class="form-control"
+             [(ngModel)]="model.zip" required #zipCtrl="ngModel">
+      <div class="invalid-feedback" *ngIf="zipCtrl.invalid && (zipCtrl.touched || submitted)">
+        Please provide a valid zip.
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="form-check">
+        <input id="agree" name="agree" class="form-check-input" type="checkbox"
+               [(ngModel)]="model.agree" #agreeCtrl="ngModel" required>
+        <label class="form-check-label" for="agree">
+          Agree to terms and conditions
+        </label>
+      </div>
+      <div class="invalid-feedback" *ngIf="agreeCtrl.invalid && (agreeCtrl.touched || submitted)">
+        You must agree before submitting.
+      </div>
+    </div>
+
+    <div class="col-12">
+      <button class="btn btn-primary" type="submit">Submit form</button>
+    </div>
+  </form>
+</div>
+
+<!-- Confirmation Modal (custom overlay) -->
+<div class="modal-backdrop" *ngIf="showConfirm">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Submission</h5>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to submit? Please review your values:</p>
+        <ul class="review-list">
+          <li><strong>Employee First name:</strong> {{ model.firstName || '-' }}</li>
+          <li><strong>Employee Last name:</strong> {{ model.lastName || '-' }}</li>
+          <li><strong>Username:</strong> {{ model.username || '-' }}</li>
+          <li><strong>City:</strong> {{ model.city || '-' }}</li>
+          <li><strong>State:</strong> {{ model.state || '-' }}</li>
+          <li><strong>Zip:</strong> {{ model.zip || '-' }}</li>
+          <li><strong>Agreed:</strong> {{ model.agree ? 'Yes' : 'No' }}</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="cancelConfirm()">Cancel</button>
+        <button class="btn btn-success" (click)="confirmSubmit()">OK</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<nav>
+  <div class="navbar">
+    <ul class="nav-list">
+      <li class="logo">
+        <a role="button" >
+          <img src="https://static.vecteezy.com/system/resources/previews/046/861/647/non_2x/google-logo-transparent-background-free-png.png"
+               width="30" alt="logo" />
+        </a>
+      </li>
+
+      <!-- Employees dropdown (component-controlled) -->
+      <li class="nav-item dropdown" [class.open]="empDropdownOpen">
+  <a class="nav-link dropdown-toggle"
+     href="#"
+     (click)="toggleEmployees($event)"
+     aria-haspopup="true"
+     [attr.aria-expanded]="empDropdownOpen">
+    Employees
+  </a>
+
+  <ul class="dropdown-menu" *ngIf="empDropdownOpen">
+    <li><a  class="dropdown-item" >View Employee</a></li>
+    <li><a class="dropdown-item" >Update Employee</a></li>
+    <li><a class="dropdown-item" >Create Employee</a></li>
+  </ul>
+</li>
+
+      <!-- About uses service navigation (no route) -->
+      <li><a role="button" >About</a></li>
+
+      <li><a role="button" >Contact</a></li>
+   
+      <!-- Search input -->
+      <li class="search-item">
+        <form class="d-flex" (submit)="$event.preventDefault(); search();">
+          <input class="form-control me-2" type="search" placeholder="Search" [(ngModel)]="searchText" name="navbarSearch" />
+        </form>
+      </li>
+
+      <li><button class="btn btn-outline-success" (click)="search()">Search</button></li>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,59 @@
+<!-- employee-form.component.html -->
+ <div id="form1" style=" background: linear-gradient(135deg, #ffe2b3, #f8c896);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 10px auto;
+  max-width: 900px;
+  max-height: 9000px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  ">
+<form  (ngSubmit)="save()" style=" display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: space-between;">
+  <input  class="inp" [(ngModel)]="name" name="name" required placeholder="Name"  style="flex: 1 1 180px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e3a85f;
+  outline: none;
+  font-size: 15px;
+  background: #fffaf3;
+  transition: 0.3s ease; "/>
+  <input  class="inp" [(ngModel)]="role" name="role" required placeholder="Role" 
+  style="flex: 1 1 180px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e3a85f;
+  outline: none;
+  font-size: 15px;
+  background: #fffaf3;
+  transition: 0.3s ease;"/>
+  <input  class="inp"[(ngModel)]="email" name="email" placeholder="Email"
+  style="flex: 1 1 180px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e3a85f;
+  outline: none;
+  font-size: 15px;
+  background: #fffaf3;
+  transition: 0.3s ease;" />
+   <input  class="inp" [(ngModel)]="salary" name="salary" placeholder="Salary"
+   style="flex: 1 1 180px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e3a85f;
+  outline: none;
+  font-size: 15px;
+  background: #fffaf3;
+  transition: 0.3s ease;" />
+   <input   class="inp" [(ngModel)]="ImageUrl" name="ImageUrl" placeholder="ImageUrl" style="flex: 1 1 180px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e3a85f;
+  outline: none;
+  font-size: 15px;
+  background: #fffaf3;
+  transition: 0.3s ease;" />
+  <button type="submit">{{ model ? 'Update' : 'Create' }}</button>
+</form>
+</div>

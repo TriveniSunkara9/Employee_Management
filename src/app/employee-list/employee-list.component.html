@@ -1,0 +1,22 @@
+<!-- employee-list.component.html -->
+<h2 style="text-align: center; margin-top: 12px;">Our Employees</h2>
+
+<div class="card-group">
+  <div class="card" *ngFor="let e of (employees$ | async | search:search)">
+    <div class="card-img-wrap">
+      <img [src]="e.imageUrl || defaultImage" alt="{{ e.name }}" class="card-img-top" />
+    </div>
+
+    <div class="card-body">
+      <h5 class="card-title">{{ e.name | titlecase }}</h5>
+
+      <p class="card-text"><b>Role:</b> <span class="muted"> {{ e.role || '—' }} </span></p>
+      <p class="card-text"><b>Salary:</b> <span class="salary">{{ formatSalary(e.salary) }}</span></p>
+
+      <div class="card-actions">
+        <button class="edit-btn" (click)="edit(e)">Edit</button>
+        <button class="delete-btn" appConfirm (confirmed)="delete(e.id)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

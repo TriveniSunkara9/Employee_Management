@@ -1,0 +1,59 @@
+/* Container */
+#form1 {
+  background: linear-gradient(135deg, #ffe2b3, #f8c896);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px auto;
+  max-width: 900px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Form layout */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: space-between;
+}
+
+/* Input fields */
+.inp {
+  flex: 1 1 180px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #e3a85f;
+  outline: none;
+  font-size: 15px;
+  background: #fffaf3;
+  transition: 0.3s ease;
+}
+
+.inp:focus {
+  border-color: #c47419;
+  box-shadow: 0 0 6px rgba(255,165,0,0.5);
+}
+
+/* Submit Button */
+button {
+  padding: 12px 20px;
+  border: none;
+  background: #c47419;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  flex: 1 1 150px;
+}
+
+button:hover {
+  background: #a45d12;
+  transform: translateY(-2px);
+}
+
+/* Responsive: Stack inputs on small screens */
+@media (max-width: 600px) {
+  form {
+    flex-direction: column;
+  }
+}

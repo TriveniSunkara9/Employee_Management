@@ -1,0 +1,40 @@
+.card-group {
+  gap: 20px;                   /* spacing between cards */
+  padding: 20px;
+  display: flex;
+}
+
+.card {
+  border-radius: 10px;         /* rounded corners */
+  overflow: hidden;
+  justify-content:space-evenly;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* light shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px); /* lift effect */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.card-img-top {
+  height: 180px;               /* fixed image height */
+  object-fit: cover;           /* crop image nicely */
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.card-text {
+  font-size: 0.95rem;
+}
+
+.text-body-secondary {
+  color: gray;
+}
